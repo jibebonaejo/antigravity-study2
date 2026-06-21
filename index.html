@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>😌</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>하루 3가지, 감사일기</title>
+    <!-- Google Fonts: Inter and Gowun Batang (Korean Serifs) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="app-header">
+        <h1 class="app-title">감사일기</h1>
+        <p class="app-subtitle">하루 세 가지, 나를 미소 짓게 한 순간들</p>
+      </header>
+
+      <!-- Tab Bar -->
+      <nav class="tab-bar">
+        <button id="tab-calendar-btn" class="tab-btn active">캘린더</button>
+        <button id="tab-list-btn" class="tab-btn">모아보기</button>
+      </nav>
+
+      <!-- Tab Content Area -->
+      <main class="tab-content">
+        <!-- Calendar View -->
+        <div id="calendar-view" class="calendar-container">
+          <div class="calendar-header">
+            <h2 id="calendar-title" class="calendar-title">2026년 6월</h2>
+            <div style="display: flex; gap: 8px;">
+              <button id="cal-prev-btn" class="calendar-nav-btn" title="이전 달">&lt;</button>
+              <button id="cal-next-btn" class="calendar-nav-btn" title="다음 달">&gt;</button>
+            </div>
+          </div>
+          <div id="calendar-grid" class="calendar-grid">
+            <!-- Weekdays and cells will be dynamically injected here -->
+          </div>
+        </div>
+
+        <!-- List View (Hidden by default) -->
+        <div id="list-view" class="list-container hidden">
+          <div id="journal-list-cards" class="journal-card-list">
+            <!-- Journal list cards will be dynamically injected here -->
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Journal Modal Overlay (Hidden by default) -->
+    <div id="journal-modal" class="modal-overlay hidden">
+      <div class="modal-container">
+        <!-- Close Button -->
+        <button id="modal-close-btn" class="modal-close-btn" title="닫기">&times;</button>
+
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <h2 id="modal-date" class="modal-date">2026-06-21</h2>
+          <p id="modal-subtitle" class="modal-subtitle">새 감사일기 작성</p>
+        </div>
+
+        <!-- Error Message Alert -->
+        <div id="modal-error" class="modal-error hidden">⚠️ 에러 메시지</div>
+
+        <!-- VIEW MODE LAYOUT -->
+        <div id="modal-view-mode" class="journal-view-details">
+          <div id="modal-view-emotion" class="journal-view-emotion-row">
+            <span id="modal-view-emoji" class="journal-view-emoji">😊</span>
+            <div class="journal-view-label-desc">
+              <span class="journal-view-emotion-title">오늘의 감정</span>
+              <span id="modal-view-emotion-name" class="journal-view-emotion-name">기쁨</span>
+            </div>
+          </div>
+
+          <div class="journal-view-gratitude-list">
+            <div class="journal-view-item">
+              <span class="journal-view-item-num">1</span>
+              <div id="modal-view-gratitude-1">감사한 일 1</div>
+            </div>
+            <div class="journal-view-item">
+              <span class="journal-view-item-num">2</span>
+              <div id="modal-view-gratitude-2">감사한 일 2</div>
+            </div>
+            <div class="journal-view-item">
+              <span class="journal-view-item-num">3</span>
+              <div id="modal-view-gratitude-3">감사한 일 3</div>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button id="modal-edit-btn" class="btn btn-secondary" style="flex: 1;">수정하기</button>
+            <button id="modal-delete-btn" class="btn btn-danger">삭제</button>
+          </div>
+        </div>
+
+        <!-- CREATE / EDIT FORM LAYOUT -->
+        <form id="modal-form-mode" class="modal-form hidden">
+          <!-- Emotion Selection -->
+          <div>
+            <div class="emotion-selector-label">오늘 하루는 어땠나요?</div>
+            <div class="emotion-grid">
+              <button type="button" class="emotion-btn" data-emotion="joy">
+                <span class="emotion-btn-emoji">😊</span>
+                <span class="emotion-btn-label">기쁨</span>
+              </button>
+              <button type="button" class="emotion-btn" data-emotion="sad">
+                <span class="emotion-btn-emoji">😞</span>
+                <span class="emotion-btn-label">우울함</span>
+              </button>
+              <button type="button" class="emotion-btn" data-emotion="tired">
+                <span class="emotion-btn-emoji">😪</span>
+                <span class="emotion-btn-label">피곤함</span>
+              </button>
+              <button type="button" class="emotion-btn" data-emotion="neutral">
+                <span class="emotion-btn-emoji">😐</span>
+                <span class="emotion-btn-label">그저 그럼</span>
+              </button>
+              <button type="button" class="emotion-btn" data-emotion="anxious">
+                <span class="emotion-btn-emoji">😟</span>
+                <span class="emotion-btn-label">불안함</span>
+              </button>
+              <button type="button" class="emotion-btn" data-emotion="calm">
+                <span class="emotion-btn-emoji">😌</span>
+                <span class="emotion-btn-label">평온함</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Gratitude Inputs -->
+          <div class="gratitude-section">
+            <div class="gratitude-section-label">오늘 감사한 일 3가지를 적어보세요.</div>
+            
+            <!-- Gratitude 1 -->
+            <div class="gratitude-input-container">
+              <div class="gratitude-input-wrapper">
+                <span class="gratitude-num">1</span>
+                <input type="text" id="input-gratitude-1" class="gratitude-input" placeholder="첫 번째 감사한 점 (예: 맛있는 아점을 먹어서 감사하다)" maxLength="100" />
+              </div>
+              <span id="char-counter-1" class="char-counter">0/100자</span>
+            </div>
+
+            <!-- Gratitude 2 -->
+            <div class="gratitude-input-container">
+              <div class="gratitude-input-wrapper">
+                <span class="gratitude-num">2</span>
+                <input type="text" id="input-gratitude-2" class="gratitude-input" placeholder="두 번째 감사한 점 (예: 보고 싶었던 영화를 봐서 행복하다)" maxLength="100" />
+              </div>
+              <span id="char-counter-2" class="char-counter">0/100자</span>
+            </div>
+
+            <!-- Gratitude 3 -->
+            <div class="gratitude-input-container">
+              <div class="gratitude-input-wrapper">
+                <span class="gratitude-num">3</span>
+                <input type="text" id="input-gratitude-3" class="gratitude-input" placeholder="세 번째 감사한 점 (예: 날씨가 맑아서 산책하기 좋았다)" maxLength="100" />
+              </div>
+              <span id="char-counter-3" class="char-counter">0/100자</span>
+            </div>
+          </div>
+
+          <!-- Submit Actions -->
+          <div class="modal-actions">
+            <button type="button" id="modal-form-cancel-btn" class="btn btn-secondary">취소</button>
+            <button type="submit" id="modal-submit-btn" class="btn btn-primary">기록하기</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
